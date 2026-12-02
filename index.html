@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C:\Windows\System32\cmd.exe</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090909;color:#d4d4d4;font-family:Consolas,"Courier New",monospace;height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none;position:relative}
+body::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.35) 50%);background-size:100% 4px;pointer-events:none;z-index:10}
+.title-bar{background:#181818;color:#fff;padding:8px 14px;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2b2b2b;z-index:2}
+.title-text{display:flex;align-items:center;gap:8px}
+.cmd-icon{background:#000;color:#00ff41;border:1px solid #444;padding:1px 5px;font-size:10px;font-weight:bold}
+.window-controls span{margin-left:14px;color:#777;font-family:Arial,sans-serif}
+.terminal{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;z-index:5}
+.owner-tag{color:#00ff41;font-size:clamp(13px,2.5vw,16px);font-weight:bold;letter-spacing:1.5px;margin-bottom:14px;text-shadow:0 0 8px rgba(0,255,65,.4)}
+.banner-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.4vw,16px);max-width:100%}
+.left-info-box{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-bottom:3px;gap:4px}
+.sys-details{color:#666;font-size:clamp(6px,.9vw,10.5px);white-space:nowrap;letter-spacing:.3px}
+.device-prompt{color:#00ff41;font-size:clamp(8.5px,1.3vw,13px);white-space:nowrap;text-shadow:0 0 8px rgba(0,255,65,.35)}
+#ascii-art{color:#e6e6e6;font-family:Consolas,"Lucida Console","Courier New",monospace;font-size:clamp(4px,1.38vw,16.5px);line-height:1.15;white-space:pre;text-shadow:0 0 10px rgba(255,255,255,.25)}
+.action-area{margin-top:34px;opacity:0;transition:opacity .4s ease}
+#go-btn{background:transparent;color:#d4d4d4;border:1px solid #999;padding:11px 34px;font-family:Consolas,"Courier New",monospace;font-size:clamp(14px,2.8vw,17px);letter-spacing:2px;cursor:pointer;border-radius:0;transition:background-color .15s ease,color .15s ease}
+#go-btn:hover,#go-btn:active{background:#d4d4d4;color:#090909}
+.bottom-bar{display:flex;justify-content:flex-end;align-items:center;padding:10px 14px;font-size:clamp(9.5px,2vw,12px);color:#666;z-index:5}
+@media(max-width:520px){.banner-row{gap:5px}.sys-details{font-size:6px}#ascii-art{font-size:4px}.terminal{padding:8px}}
+</style>
+</head>
+<body>
+<div class="title-bar">
+<div class="title-text"><span class="cmd-icon">C:\_</span><span>Komut İstemi — @mustaffcck</span></div>
+<div class="window-controls"><span>—</span><span>☐</span><span>✕</span></div>
+</div>
+<div class="terminal">
+<div class="owner-tag">@mustaffcck</div>
+<div class="banner-row">
+<div class="left-info-box">
+<div class="sys-details" id="sys-stats">[YÜKLENİYOR...]</div>
+<div class="device-prompt" id="device-info">C:\Users\Misafir&gt;</div>
+</div>
+<pre id="ascii-art"></pre>
+</div>
+<div class="action-area" id="action-box"><button id="go-btn" type="button">[ GİT &gt; ]</button></div>
+</div>
+<div class="bottom-bar"><div id="visitor-counter">Bağlanan Müşteri: #...</div></div>
+<script>
+(function(){
+"use strict";
+const __core={
+id:"mustaffcck",
+target:"https://ig.me/m/",
+counter:"https://api.counterapi.dev/v1/mustaffcck-cmd-bio/visits/up",
+geo:"https://ipapi.co/json/",
+tick:0,
+battery:"",
+place:"",
+screen:"",
+clock:"",
+device:"Misafir",
+ready:false
+};
+const __view={
+stats:document.getElementById("sys-stats"),
+device:document.getElementById("device-info"),
+art:document.getElementById("ascii-art"),
+action:document.getElementById("action-box"),
+button:document.getElementById("go-btn"),
+visits:document.getElementById("visitor-counter")
+};
+const __glyph=[
+"███╗   ██╗ █████╗ ██████╗ ███████╗██████╗     ███╗   ███╗██╗   ██╗██████╗ ██╗   ██╗██████╗ ██████╗ ",
+"████╗  ██║██╔══██╗██╔══██╗██╔════╝██╔══██╗    ████╗ ████║╚═╝   ╚═╝██╔══██╗╚═╝   ╚═╝██╔══██╗╚════██╗",
+"██╔██╗ ██║███████║██████╔╝█████╗  ██████╔╝    ██╔████╔██║██╗   ██╗██║  ██║██╗   ██╗██████╔╝  ▄███╔╝",
+"██║╚██╗██║██╔══██║██╔══██╗██╔══╝  ██╔══██╗    ██║╚██╔╝██║██║   ██║██║  ██║██║   ██║██╔══██╗  ▀▀══╝ ",
+"██║ ╚████║██║  ██║██████╔╝███████╗██║  ██║    ██║ ╚═╝ ██║╚██████╔╝██████╔╝╚██████╔╝██║  ██║  ██╗   ",
+"╚═╝  ╚═══╝╚═╝  ╚═╝╚═════╝ ╚══════╝╚═╝  ╚═╝    ╚═╝     ╚═╝ ╚═════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝  ╚═╝   "
+];
+const __read={
+ua:function(){
+return navigator.userAgent||"";
+},
+node:function(id){
+return document.getElementById(id);
+},
+time:function(){
+return new Date().toLocaleTimeString("tr-TR",{hour12:false});
+},
+resolution:function(){
+return window.screen.width+"x"+window.screen.height;
+},
+text:function(element,value){
+if(element){element.textContent=value;}
+}
+};
+const __device={
+resolve:function(){
+const ua=__read.ua();
+const rules=[
+[/iPhone/i,"iPhone_iOS"],
+[/iPad/i,"iPad_iPadOS"],
+[/Android/i,"Android_Device"],
+[/Windows NT 10.0/i,"Windows_PC"],
+[/Windows/i,"Windows_System"],
+[/Macintosh|Mac OS X/i,"MacOS_Device"],
+[/Linux/i,"Linux_Terminal"]
+];
+let selected="Misafir";
+for(let i=0;i<rules.length;i++){
+if(rules[i][0].test(ua)){
+selected=rules[i][1];
+break;
+}
+}
+if(/Android/i.test(ua)){
+const match=ua.match(/Android\s[\d.]+;\s([^;)]+)/i);
+if(match&&match[1]&&match[1].trim()!=="K"){
+selected=match[1].trim().replace(/\s+/g,"_");
+}
+}
+__core.device=selected;
+__read.text(__view.device,"C:\\Users\\"+selected+">");
+}
+};
+const __system={
+compose:function(){
+__core.screen=__read.resolution();
+__core.clock=__read.time();
+const output=[
+__core.place,
+__core.battery,
+"["+__core.screen+"]",
+"["+__core.clock+"]"
+].filter(Boolean).join(" • ");
+__read.text(__view.stats,output);
+},
+location:async function(){
+try{
+const result=await fetch(__core.geo);
+if(!result.ok){return;}
+const data=await result.json();
+if(data&&data.city){
+const provider=data.org?data.org.split(" ")[0]:(data.country_code||"");
+__core.place="["+data.city+(provider?" / "+provider:"")+"]";
+__system.compose();
+}
+}catch(error){}
+},
+energy:function(){
+if(!navigator.getBattery){return;}
+navigator.getBattery().then(function(unit){
+const update=function(){
+__core.battery="[%"+Math.round(unit.level*100)+"]";
+__system.compose();
+};
+update();
+unit.addEventListener("levelchange",update);
+}).catch(function(){});
+},
+start:function(){
+__system.compose();
+setInterval(__system.compose,1000);
+}
+};
+const __visitor={
+run:async function(){
+try{
+const response=await fetch(__core.counter);
+if(!response.ok){throw new Error("counter");}
+const result=await response.json();
+if(typeof result.count==="number"){
+__read.text(__view.visits,"Bağlanan Müşteri: #"+result.count);
+return;
+}
+throw new Error("count");
+}catch(error){
+__read.text(__view.visits,"Bağlanan Müşteri: sayı alınamadı");
+}
+}
+};
+const __animation={
+draw:function(){
+if(__core.tick>=__glyph.length){
+__core.ready=true;
+__view.action.style.opacity="1";
+return;
+}
+__view.art.textContent+=__glyph[__core.tick]+"\n";
+__core.tick++;
+setTimeout(__animation.draw,70);
+}
+};
+const __route={
+open:function(){
+window.location.href=__core.target+__core.id;
+}
+};
+const __events={
+bind:function(){
+__view.button.addEventListener("click",__route.open);
+document.addEventListener("keydown",function(event){
+if(event.key==="Enter"){
+__route.open();
+}
+});
+}
+};
+const __boot={
+launch:function(){
+__device.resolve();
+__system.location();
+__system.energy();
+__system.start();
+__visitor.run();
+__events.bind();
+setTimeout(__animation.draw,300);
+}
+};
+window.addEventListener("load",__boot.launch);
+})();
+</script>
+</body>
+</html>

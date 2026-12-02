@@ -34,6 +34,9 @@ body::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba
 #tab-close:hover,#tab-close:active{background:#c42b1c;color:#fff}
 #tab-close svg{width:14px;height:14px}
 .tab-body{padding:18px 18px 20px}
+.tab-prompt{color:#00ff41;font-size:13px;margin-bottom:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 8px rgba(0,255,65,.35)}
+.tab-cursor{display:inline-block;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .link-list{display:flex;flex-direction:column;gap:10px}
 .link-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #2e2e2e;background:#111;color:#d4d4d4;text-decoration:none;transition:border-color .15s ease,background-color .15s ease;-webkit-tap-highlight-color:transparent}
 .link-row:hover,.link-row:active{border-color:#00ff41;background:#0f1a12}
@@ -67,6 +70,7 @@ body::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba
   #tab-close{width:52px}
   #tab-close svg{width:16px;height:16px}
   .tab-body{padding:14px 12px 16px}
+  .tab-prompt{font-size:12px;margin-bottom:12px}
   .link-list{gap:9px}
   .link-row{padding:12px 10px;gap:10px;min-height:58px}
   .link-ico{width:34px;height:34px}
@@ -101,6 +105,7 @@ body::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba
 <button id="tab-close" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div>
 <div class="tab-body">
+<div class="tab-prompt"><span id="tab-prompt">C:\Users\Misafir&gt;</span><span class="tab-cursor">_</span></div>
 <div class="link-list">
 <a class="link-row x" id="link-x" href="#" target="_blank" rel="noopener noreferrer">
 <span class="link-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
@@ -155,6 +160,7 @@ button:document.getElementById("go-btn"),
 visits:document.getElementById("visitor-counter"),
 overlay:document.getElementById("tab-overlay"),
 close:document.getElementById("tab-close"),
+prompt:document.getElementById("tab-prompt"),
 linkX:document.getElementById("link-x"),
 linkWa:document.getElementById("link-wa"),
 linkIg:document.getElementById("link-ig"),
@@ -230,6 +236,7 @@ selected=match[1].trim().replace(/\s+/g,"_");
 }
 __core.device=selected;
 __read.text(__view.device,"C:\\Users\\"+selected+">");
+__read.text(__view.prompt,"C:\\Users\\"+selected+">");
 }
 };
 const __system={
